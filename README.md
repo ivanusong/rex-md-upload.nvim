@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Seamless Markdown file & image uploads for remote Neovim sessions running inside [Rex](https://rex.sh).
+Seamless Markdown file & image uploads for remote Neovim sessions running inside [Rex](https://www.superlogical.com/rex).
 
 ## Features
 
@@ -16,7 +16,7 @@ Seamless Markdown file & image uploads for remote Neovim sessions running inside
 ## Requirements
 
 - Neovim `>= 0.10` (`vim.uv` and `vim.fs`)
-- [Rex](https://rex.sh) client & server
+- [Rex](https://www.superlogical.com/rex) client & server
 
 ## Installation
 

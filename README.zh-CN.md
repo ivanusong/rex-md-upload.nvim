@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Neovim 与 [Rex](https://rex.sh) 联动的 Markdown 附件上传插件。
+Neovim 与 [Rex](https://www.superlogical.com/rex) 联动的 Markdown 附件上传插件。
 
 ## 功能
 
@@ -16,7 +16,7 @@ Neovim 与 [Rex](https://rex.sh) 联动的 Markdown 附件上传插件。
 ## 环境要求
 
 - Neovim `>= 0.10`
-- [Rex](https://rex.sh) 客户端与服务端
+- [Rex](https://www.superlogical.com/rex) 客户端与服务端
 
 ## 安装
 
