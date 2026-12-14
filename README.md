@@ -1,37 +1,62 @@
 # rex-md-upload.nvim
 
-Neovim 与 [Rex](https://rex.sh) 联动的 Markdown 附件上传插件。
+[简体中文](README.zh-CN.md)
 
-## 功能
+Seamless Markdown file & image uploads for remote Neovim sessions running inside [Rex](https://rex.sh).
 
-- **拖拽 & 剪贴板粘贴自动归档**：在 Rex 客户端将本地文件拖入终端，或直接粘贴剪贴板图片（`Cmd+V`）时，Rex 会自动将文件上传到远端临时目录并输入路径；插件拦截后将其移动到当前文档同目录（或自定义目录），并在光标处插入对应的 Markdown 图片/附件链接。
-- 支持单文件/多文件批量拖入、含空格及中文文件名、重名自动编号（`-1`, `-2`），普通文本粘贴不受影响。
+## Features
 
-## 安装（lazy.nvim）
+- **Drag & drop + clipboard paste**: When you drop local files into Rex or paste a clipboard image (`Cmd+V`), Rex uploads them to its remote upload directory and pastes the path into the terminal. `rex-md-upload.nvim` intercepts that paste in Markdown buffers, moves the files next to your current document (or a configured directory), and inserts clean Markdown image/attachment links.
+- **Safe & predictable**:
+  - Supports single and multi-file drops, spaces/Unicode filenames, and CommonMark `<...>` wrapping when needed.
+  - Auto-deduplicates filename collisions (`file-1.png`, `file-2.png`).
+  - Adjusts Rex's default `0600` file permissions to `0644`.
+  - Leaves ordinary text pastes completely untouched.
+
+## Requirements
+
+- Neovim `>= 0.10` (`vim.uv` and `vim.fs`)
+- [Rex](https://rex.sh) client & server
+
+## Installation
+
+### [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```lua
 {
-  dir = "~/github/rex-md-upload.nvim",
+  "ivanusong/rex-md-upload.nvim",
   ft = "markdown",
   opts = {},
 }
 ```
 
-## 配置项
+## Configuration
+
+All options are optional; defaults work out of the box:
 
 ```lua
 require("rex-md-upload").setup({
-  -- Rex 上传临时目录，默认 $XDG_STATE_HOME/rex/uploads
-  upload_dir = vim.fs.normalize((vim.env.XDG_STATE_HOME or (vim.env.HOME .. "/.local/state")) .. "/rex/uploads"),
-  -- 生效的文件类型
+  -- Rex remote upload directory (defaults to $XDG_STATE_HOME/rex/uploads)
+  upload_dir = vim.fs.normalize(
+    (vim.env.XDG_STATE_HOME or (vim.env.HOME .. "/.local/state")) .. "/rex/uploads"
+  ),
+  -- Filetypes where paste interception is active
   filetypes = { "markdown" },
-  -- 附件保存目录：nil 为当前文档同目录；也支持相对路径（如 "assets"）或 fun(buf_path): string
+  -- Destination directory:
+  --   nil            -> same directory as the current buffer
+  --   "assets"       -> relative subdirectory next to the current buffer
+  --   "/abs/path"    -> absolute path
+  --   fun(buf_path)  -> dynamic path resolver
   dest_dir = nil,
-  -- 识别为图片的后缀
+  -- Extensions formatted as Markdown images `![alt](path)` instead of `[name](path)`
   image_exts = { "png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif", "ico" },
-  -- 移动后的文件权限（Rex 上传默认 0600）
+  -- File mode applied after moving (nil to skip chmod)
   file_mode = tonumber("644", 8),
-  -- 自定义链接格式：fun(ctx: { filename, rel_path, abs_path, is_image }): string
+  -- Custom link formatter: fun(ctx: { filename, rel_path, abs_path, is_image }): string
   format = nil,
 })
 ```
+
+## License
+
+[MIT](LICENSE)
