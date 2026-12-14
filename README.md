@@ -1,6 +1,6 @@
-# rex-markdown.nvim
+# rex-md-upload.nvim
 
-Neovim 与 [Rex](https://rex.sh) 联动的 Markdown 增强插件。
+Neovim 与 [Rex](https://rex.sh) 联动的 Markdown 附件上传插件。
 
 ## 功能
 
@@ -11,7 +11,7 @@ Neovim 与 [Rex](https://rex.sh) 联动的 Markdown 增强插件。
 
 ```lua
 {
-  dir = "~/github/rex-markdown.nvim",
+  dir = "~/github/rex-md-upload.nvim",
   ft = "markdown",
   opts = {},
 }
@@ -20,7 +20,7 @@ Neovim 与 [Rex](https://rex.sh) 联动的 Markdown 增强插件。
 ## 配置项
 
 ```lua
-require("rex-markdown").setup({
+require("rex-md-upload").setup({
   -- Rex 上传临时目录，默认 $XDG_STATE_HOME/rex/uploads
   upload_dir = vim.fs.normalize((vim.env.XDG_STATE_HOME or (vim.env.HOME .. "/.local/state")) .. "/rex/uploads"),
   -- 生效的文件类型
