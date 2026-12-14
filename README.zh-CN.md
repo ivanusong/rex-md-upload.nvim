@@ -50,7 +50,7 @@ require("rex-md-upload").setup({
   dest_dir = nil,
   -- 识别为图片语法 `![alt](path)` 的后缀
   image_exts = { "png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif", "ico" },
-  -- 移动后的文件权限（传 nil 跳过 chmod）
+  -- 移动后的文件权限（传 false 跳过 chmod）
   file_mode = tonumber("644", 8),
   -- 自定义链接格式：fun(ctx: { filename, rel_path, abs_path, is_image }): string
   format = nil,

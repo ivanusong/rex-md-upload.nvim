@@ -50,7 +50,7 @@ require("rex-md-upload").setup({
   dest_dir = nil,
   -- Extensions formatted as Markdown images `![alt](path)` instead of `[name](path)`
   image_exts = { "png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif", "ico" },
-  -- File mode applied after moving (nil to skip chmod)
+  -- File mode applied after moving (false to skip chmod)
   file_mode = tonumber("644", 8),
   -- Custom link formatter: fun(ctx: { filename, rel_path, abs_path, is_image }): string
   format = nil,
